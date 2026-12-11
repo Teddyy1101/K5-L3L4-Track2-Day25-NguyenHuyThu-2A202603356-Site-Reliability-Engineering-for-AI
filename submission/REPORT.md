@@ -203,18 +203,3 @@ Cơ chế:
 > 2. Thử thêm rule 5m/1m với burn 30, kiểm bằng `make burn` để giữ `noise_pages = 0` (SRE on-call, 2 tuần).
 > 3. Thêm panel `fallback_share` và amplification vào dashboard (observability team, 1 tuần).
 > 4. Lấy RCA từ vendor (vendor manager, 2 tuần).
-
-## Ghi chú dùng AI
-
-- **Công cụ:** Claude Code (Claude Opus 5.5).
-- **AI đã làm:**
-  - viết `submission/policy.py`, `submission/alerts.json` và bản nháp báo cáo này;
-  - chạy các lượt tinh chỉnh tham số;
-  - sinh các biến thể B1 trong `results/b1-retry/`, `results/b2-breaker/`, `results/b3-no429/` bằng `lab.py chaos --policy ... --out ...`.
-- **Cách kiểm tra lại:**
-  - mọi số được trích bằng script đọc trực tiếp `results/`;
-  - p95 ở A2 tính lại độc lập;
-  - các ngưỡng % budget ở E1 tính lại bằng tay;
-  - `py -m labkit` xác nhận tệp frozen còn nguyên;
-  - policy chỉ phản ứng theo tín hiệu gateway truyền vào.
-- Không đưa key hay token vào prompt.
